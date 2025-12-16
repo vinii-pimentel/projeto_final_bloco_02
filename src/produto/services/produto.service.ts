@@ -26,7 +26,8 @@ export class ProdutoService {
     async findAll(): Promise<Produto[]> {
         return await this.produtoRepository.find({
             relations: {    // Indica que queremos trazer também o relacionamento
-                categoria: true
+                categoria: true,
+                usuario: true
             }
         })
     }
@@ -36,13 +37,14 @@ export class ProdutoService {
         const produto = await this.produtoRepository.findOne({
             where: { id },
             relations: {    // Indica que queremos trazer também o relacionamento
-                categoria: true
+                categoria: true,
+                usuario: true
             }
         })
 
         // Se a produto não existir, lace uma Exceção que vai direto para o Cliente com o status 404 Not Found
         if (!produto) {
-            throw new HttpException('Produto não encontrada', HttpStatus.NOT_FOUND)
+            throw new HttpException('Produto não encontrado', HttpStatus.NOT_FOUND)
         }
 
         // Se a produto foi encontrada, retorna ela
@@ -56,7 +58,8 @@ export class ProdutoService {
                 titulo: ILike(`%${titulo}%`)
             },
             relations: {    // Indica que queremos trazer também o relacionamento
-                categoria: true
+                categoria: true,
+                usuario: true
             }
         })
     }
@@ -67,7 +70,7 @@ export class ProdutoService {
             let categoria = await this.categoriaService.findById(produto.categoria.id)
 
             if (!categoria) {
-                throw new HttpException('Categoria não encontrado!', HttpStatus.NOT_FOUND);
+                throw new HttpException('Categoria não encontrada!', HttpStatus.NOT_FOUND);
             }
 
         }
@@ -82,14 +85,14 @@ export class ProdutoService {
 
         // Se a produto não existir, lace uma Exceção que vai direto para o Cliente com o status 404 Not Found
         if (!buscaProduto || !produto.id) {
-            throw new HttpException('Produto não encontrada!', HttpStatus.NOT_FOUND);
+            throw new HttpException('Produto não encontrado!', HttpStatus.NOT_FOUND);
         }
 
         if (produto.categoria) {
             let categoria = await this.categoriaService.findById(produto.categoria.id)
 
             if (!categoria) {
-                throw new HttpException('Categoria não encontrado!', HttpStatus.NOT_FOUND);
+                throw new HttpException('Categoria não encontrada!', HttpStatus.NOT_FOUND);
             }
 
         }
@@ -105,7 +108,7 @@ export class ProdutoService {
 
         // Se a produto não existir, lace uma Exceção que vai direto para o Cliente com o status 404 Not Found
         if (!buscaProduto)
-            throw new HttpException('Produto não encontrada!', HttpStatus.NOT_FOUND);
+            throw new HttpException('Produto não encontrado!', HttpStatus.NOT_FOUND);
 
         // Se a produto foi encontrada, apaga ela no BD e retorna uma confirmação de exclusão
         return await this.produtoRepository.delete(id);

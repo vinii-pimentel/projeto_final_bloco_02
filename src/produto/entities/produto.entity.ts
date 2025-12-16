@@ -1,6 +1,7 @@
-import { IsNotEmpty } from "class-validator";
+import { IsNotEmpty, IsNumber } from "class-validator";
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm"
 import { Categoria } from "../../categoria/entities/categoria.entity";
+import { Usuario } from "../../usuario/entities/usuario.entity";
 
 @Entity({ name: "tb_produtos" })   // Indicando que a classe é uma Entitidade/Model
 export class Produto {
@@ -12,7 +13,7 @@ export class Produto {
     @Column({ length: 100, nullable: false })   // Tamanho Máximo: 100 | Regra do MySQL - NOT NULL
     titulo: string;
 
-    //@IsNumber()
+    @IsNumber()
     @IsNotEmpty()
     @Column({ type: 'decimal', precision: 10, scale: 2, nullable: false })
     valor: number;
@@ -25,5 +26,11 @@ export class Produto {
         onDelete: "CASCADE"
     })
     categoria: Categoria
+
+    // Indica o lado MUITO do relacionamento, indicando que esse campo se conecta ao campo Produto da Model Usuario
+    @ManyToOne(() => Usuario, (usuario) => usuario.produto, {
+        onDelete: "CASCADE"
+    })
+    usuario: Usuario
 
 }
