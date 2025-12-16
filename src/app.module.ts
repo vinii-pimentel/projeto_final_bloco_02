@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-// import { Produto } from './produto/entities/produto.entity';
-// import { ProdutoModule } from './produto/produto.module';
+import { Produto } from './produto/entities/produto.entity';
+import { ProdutoModule } from './produto/produto.module';
 import { CategoriaModule } from './categoria/categoria.module';
 import { Categoria } from './categoria/entities/categoria.entity';
 // import { AuthModule } from './auth/auth.module';
@@ -19,11 +19,11 @@ import { AppController } from './app.controller';
       username: 'root',
       password: 'root',
       database: 'db_projeto_final_bloco_02',
-      entities: [Categoria],
+      entities: [Produto, Categoria],
       synchronize: true,
     }),
+    ProdutoModule,
     CategoriaModule,
-    
   ],
   controllers: [AppController],
   providers: [],

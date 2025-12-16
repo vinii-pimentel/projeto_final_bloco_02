@@ -21,7 +21,7 @@ export class CategoriaController {
     @Get('/nome/:nome')
     @HttpCode(HttpStatus.OK)
     findAllBynome(@Param('nome') nome: string): Promise<Categoria[]> {
-        return this.categoriaService.findAllByDescricao(nome);
+        return this.categoriaService.findAllByNome(nome);
     }
 
     @Get('/descricao/:descricao')

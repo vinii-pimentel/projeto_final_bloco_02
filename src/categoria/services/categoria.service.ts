@@ -12,7 +12,9 @@ export class CategoriaService {
 
     async findAll(): Promise<Categoria[]> {
         return await this.categoriaRepository.find({
-
+            relations: {
+                produto: true
+            }
         });
     }
 
@@ -21,6 +23,9 @@ export class CategoriaService {
         let categoria = await this.categoriaRepository.findOne({
             where: {
                 id
+            },
+            relations: {
+                produto: true
             }
         });
 
@@ -30,18 +35,24 @@ export class CategoriaService {
         return categoria;
     }
 
-    async findAllByNome(nome: string): Promise<Categoria[]> {
-        return await this.categoriaRepository.find({
-            where: {
-                descricao: ILike(`%${nome}%`)
-            }
-        })
-    }
-
     async findAllByDescricao(descricao: string): Promise<Categoria[]> {
         return await this.categoriaRepository.find({
             where: {
                 descricao: ILike(`%${descricao}%`)
+            },
+            relations: {
+                produto: true
+            }
+        })
+    }
+
+    async findAllByNome(nome: string): Promise<Categoria[]> {
+        return await this.categoriaRepository.find({
+            where: {
+                nome: ILike(`%${nome}%`)
+            },
+            relations: {
+                produto: true
             }
         })
     }
@@ -55,7 +66,7 @@ export class CategoriaService {
         let buscaCategoria = await this.findById(categoria.id);
 
         if (!buscaCategoria || !categoria.id)
-            throw new HttpException('Categoria não encontrado!', HttpStatus.NOT_FOUND);
+            throw new HttpException('Categoria não encontrada!', HttpStatus.NOT_FOUND);
 
         return await this.categoriaRepository.save(categoria);
     }
@@ -65,7 +76,7 @@ export class CategoriaService {
         let buscaCategoria = await this.findById(id);
 
         if (!buscaCategoria)
-            throw new HttpException('Categoria não encontrado!', HttpStatus.NOT_FOUND);
+            throw new HttpException('Categoria não encontrada!', HttpStatus.NOT_FOUND);
 
         return await this.categoriaRepository.delete(id);
 
